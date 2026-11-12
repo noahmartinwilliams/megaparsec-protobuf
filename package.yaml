@@ -36,8 +36,10 @@ ghc-options:
 library:
   source-dirs: src
   dependencies:
-  - megaparsec
   - containers
+  - megaparsec
+  - mtl
+  - parser-combinators
 
 executables:
   megaparsec-protobuf-exe:

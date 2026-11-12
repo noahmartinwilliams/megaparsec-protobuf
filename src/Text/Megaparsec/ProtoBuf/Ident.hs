@@ -8,6 +8,6 @@ import Text.Megaparsec.ProtoBuf.Types
 
 pbIdent :: ProtoBufParser String
 pbIdent = do
-    f <- letterChar
-    r <- S.lexeme (some (alphaNumChar <|> single '_'))
+    f <- (try letterChar) <|> (single '_')
+    r <- S.lexeme (many (alphaNumChar <|> single '_'))
     return (f : r)

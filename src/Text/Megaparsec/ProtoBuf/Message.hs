@@ -57,4 +57,5 @@ pbMessage = do
     void $ S.lexeme (single '{')
     entries <- S.lexeme (many pbMessageEntry)
     void $ S.lexeme (single '}')
+    pbAddType i (PBTMessage i (PBufMessage i entries))
     return (PBufMessage i entries)

@@ -1,7 +1,8 @@
-module Text.Megaparsec.ProtoBuf(pbDoc, module Text.Megaparsec.ProtoBuf.Types) where
+module Text.Megaparsec.ProtoBuf(pbDoc, pbDefaultState, module Text.Megaparsec.ProtoBuf.Types) where
 
 import Control.Monad
 import Data.List.NonEmpty
+import Data.Map
 import Data.Set as Set
 import Text.Megaparsec
 import Text.Megaparsec.Char
@@ -10,6 +11,9 @@ import Text.Megaparsec.ProtoBuf.Message
 import Text.Megaparsec.ProtoBuf.Space as S
 import Text.Megaparsec.ProtoBuf.Types
 import Text.Megaparsec.ProtoBuf.Values
+
+pbDefaultState :: PBST
+pbDefaultState = PBST { pbStTypes = Data.Map.empty}
 
 pbDocEntry :: ProtoBufParser PBDocEntry 
 pbDocEntry = do

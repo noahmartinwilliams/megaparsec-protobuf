@@ -1,12 +1,16 @@
 module Text.Megaparsec.ProtoBuf.Types where
 
+import Control.Monad.State as St
+import Data.Map
 import Data.Void
 import Text.Megaparsec
 
-type ProtoBufParser = Parsec Void String 
+data PBST = PBST { pbStTypes :: Map String PBufType } deriving(Show)
+type ProtoBufParser a = ParsecT Void String (St.State PBST) a
 
-data PBufType = PBTInt32 | PBTString | PBTMap PBufType PBufType deriving(Show)
+data PBufType = PBTInt32 | PBTString | PBTMap PBufType PBufType | PBTMessage String PBufMessage deriving(Show)
 data PBufVariable = PBufVariable PBufType String Int (Maybe String) deriving(Show)
+-- Type, Ident, Associated Number, Alias
 data PBufReserved = PBufReservedIdent [String] | PBufReservedNum [Int] deriving(Show)
 
 data PBufEnumEntry = PBufEnumEntry String Int Bool deriving(Show)

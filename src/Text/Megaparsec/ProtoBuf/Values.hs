@@ -3,6 +3,7 @@ module Text.Megaparsec.ProtoBuf.Values where
 import Control.Monad
 import Text.Megaparsec
 import Text.Megaparsec.Char
+import Text.Megaparsec.Char.Lexer
 import Text.Megaparsec.ProtoBuf.Space as S
 import Text.Megaparsec.ProtoBuf.Types
 
@@ -38,3 +39,8 @@ pbStringValue = do
             void $ single '\\'
             void $ single '"'
             return '"'
+
+pbInt :: ProtoBufParser Int
+pbInt = do
+    d <- S.lexeme decimal
+    return d
