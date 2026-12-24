@@ -5,8 +5,10 @@ import Data.Map
 import Data.Void
 import Text.Megaparsec
 
-data PBST = PBST { pbStTypes :: Map String PBufType } deriving(Show)
+data PBST = PBST { pbStImports :: [PBImport], pbStTypes :: Map String PBufType } deriving(Show)
 type ProtoBufParser a = ParsecT Void String (St.State PBST) a
+
+data PBImport = PBImport String deriving(Show)
 
 data PBufType = PBTInt32 | PBTString | PBTMap PBufType PBufType | PBTMessage String PBufMessage deriving(Show)
 data PBufVariable = PBufVariable PBufType String Int (Maybe String) deriving(Show)

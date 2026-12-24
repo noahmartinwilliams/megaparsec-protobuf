@@ -28,10 +28,12 @@ library
       Text.Megaparsec.ProtoBuf
       Text.Megaparsec.ProtoBuf.Enum
       Text.Megaparsec.ProtoBuf.Ident
+      Text.Megaparsec.ProtoBuf.Import
       Text.Megaparsec.ProtoBuf.Initializer
       Text.Megaparsec.ProtoBuf.Message
       Text.Megaparsec.ProtoBuf.Reserved
       Text.Megaparsec.ProtoBuf.Space
+      Text.Megaparsec.ProtoBuf.Strings
       Text.Megaparsec.ProtoBuf.TypeNames
       Text.Megaparsec.ProtoBuf.Types
       Text.Megaparsec.ProtoBuf.Values
